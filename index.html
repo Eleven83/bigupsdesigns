@@ -1,0 +1,522 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Big Ups Designs — Websites Worth the Big Ups</title>
+<meta name="description" content="Big Ups Designs is an independent web design & development studio in Littleton, Colorado. Custom-built sites, no templates, real craft.">
+<link rel="icon" href="favicon.ico" sizes="any">
+<link rel="icon" href="favicon-32.png" sizes="32x32" type="image/png">
+<link rel="icon" href="favicon-16.png" sizes="16x16" type="image/png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="icon" href="icon-192.png" sizes="192x192" type="image/png">
+<meta name="theme-color" content="#F4B942">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Space+Grotesk:wght@400;500;600;700&family=Caveat:wght@600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --paper:#F4B942;
+    --paper-light:#FFF8E6;
+    --card:#FFFDF7;
+    --ink:#1A1512;
+    --magenta:#E8407A;
+    --cobalt:#2E5EE8;
+    --lime:#C8E84A;
+    --ink-dim:rgba(26,21,18,0.65);
+    --ink-faint:rgba(26,21,18,0.4);
+    --border:3px solid var(--ink);
+  }
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  @media (prefers-reduced-motion: reduce){
+    html{scroll-behavior:auto;}
+    *{animation-duration:0.001ms !important; transition-duration:0.001ms !important;}
+  }
+  body{
+    margin:0;
+    background:var(--paper);
+    color:var(--ink);
+    font-family:'Space Grotesk', system-ui, sans-serif;
+    line-height:1.55;
+    -webkit-font-smoothing:antialiased;
+    overflow-x:hidden;
+  }
+  h1,h2,h3,.display{
+    font-family:'Anton', sans-serif;
+    font-weight:400;
+    text-transform:uppercase;
+    letter-spacing:0.01em;
+    margin:0;
+    line-height:0.95;
+  }
+  .scrawl{ font-family:'Caveat', cursive; font-weight:700; }
+  a{ color:inherit; }
+  .wrap{ max-width:1180px; margin:0 auto; padding:0 clamp(1.25rem, 4vw, 3rem); }
+  ::selection{ background:var(--ink); color:var(--paper); }
+  :focus-visible{ outline:3px solid var(--cobalt); outline-offset:3px; }
+
+  /* buttons */
+  .btn{
+    display:inline-flex; align-items:center; gap:0.5rem;
+    font-family:'Space Grotesk', sans-serif; font-weight:700;
+    font-size:0.95rem; text-decoration:none;
+    padding:0.85rem 1.5rem;
+    border:var(--border);
+    border-radius:100px;
+    color:var(--ink);
+    background:var(--card);
+    box-shadow:4px 4px 0 var(--ink);
+    transition:transform 0.15s ease, box-shadow 0.15s ease;
+    cursor:pointer;
+  }
+  .btn:hover{ transform:translate(-2px,-2px); box-shadow:6px 6px 0 var(--ink); }
+  .btn:active{ transform:translate(1px,1px); box-shadow:2px 2px 0 var(--ink); }
+  .btn.solid{ background:var(--ink); color:var(--paper-light); }
+  .btn.solid:hover{ background:#000; }
+  .btn.magenta{ background:var(--magenta); color:#fff; }
+
+  /* ---------- NAV ---------- */
+  nav{
+    position:sticky; top:0; z-index:100;
+    background:var(--paper);
+    border-bottom:var(--border);
+  }
+  nav .wrap{
+    display:flex; align-items:center; justify-content:space-between;
+    padding:1rem clamp(1.25rem, 4vw, 3rem);
+  }
+  .logo{
+    font-family:'Anton', sans-serif;
+    font-size:1.3rem;
+    text-decoration:none;
+    color:var(--ink);
+    letter-spacing:0.01em;
+  }
+  .logo span{ color:var(--magenta); }
+  .navlinks{ display:none; gap:2rem; list-style:none; margin:0; padding:0; }
+  .navlinks a{ text-decoration:none; font-weight:600; font-size:0.95rem; }
+  .navlinks a:hover{ color:var(--magenta); }
+  @media (min-width:760px){ .navlinks{ display:flex; align-items:center; } }
+
+  /* ---------- HERO ---------- */
+  .hero{
+    position:relative;
+    padding:clamp(3rem,8vw,6rem) 0 clamp(2rem,5vw,3.5rem);
+    overflow:visible;
+  }
+  .hero .wrap{ position:relative; }
+  .hero h1{
+    font-size:clamp(3rem, 10vw, 6.4rem);
+  }
+  .hero h1 .line2{ color:var(--card); -webkit-text-stroke:3px var(--ink); paint-order:stroke fill; }
+  .hero .sub{
+    margin-top:1.4rem;
+    max-width:38ch;
+    font-size:clamp(1.05rem,2vw,1.25rem);
+    color:var(--ink-dim);
+    font-weight:500;
+  }
+  .hero .ctas{ display:flex; flex-wrap:wrap; gap:1rem; margin-top:2rem; }
+
+  .stamp-wrap{
+    position:absolute;
+    top:-4.5rem; right:-2rem;
+    width:clamp(200px,24vw,320px);
+    transform:rotate(4deg);
+    animation:stampIn 0.7s cubic-bezier(.2,1.5,.4,1) 0.2s both;
+  }
+  @keyframes stampIn{
+    0%{ transform:rotate(4deg) scale(0); opacity:0; }
+    70%{ transform:rotate(6deg) scale(1.08); opacity:1; }
+    100%{ transform:rotate(4deg) scale(1); }
+  }
+  .sun-rays{ animation:sunSpin 50s linear infinite; }
+  @keyframes sunSpin{ to{ transform:rotate(360deg); } }
+  @media (max-width:600px){ .stamp-wrap{ position:static; margin:1.5rem 0 0 auto; width:150px; } }
+
+  /* marquee */
+  .marquee{
+    background:var(--ink);
+    color:var(--paper-light);
+    border-top:var(--border);
+    border-bottom:var(--border);
+    transform:rotate(-1.2deg) scale(1.03);
+    overflow:hidden;
+    white-space:nowrap;
+    margin:2.5rem 0;
+  }
+  .marquee-track{
+    display:inline-flex;
+    animation:scroll 22s linear infinite;
+  }
+  .marquee-track span{
+    font-family:'Anton', sans-serif;
+    font-size:1.1rem;
+    padding:0.9rem 1.5rem;
+    display:inline-block;
+    letter-spacing:0.02em;
+  }
+  .marquee-track span.dot{ color:var(--magenta); }
+  @keyframes scroll{ from{ transform:translateX(0); } to{ transform:translateX(-50%); } }
+
+  /* ---------- SECTIONS ---------- */
+  section{ padding:clamp(3.5rem,7vw,5.5rem) 0; position:relative; }
+  .eyebrow{
+    font-family:'Space Grotesk', sans-serif;
+    font-weight:700;
+    font-size:0.78rem;
+    letter-spacing:0.12em;
+    text-transform:uppercase;
+    color:var(--magenta);
+    margin-bottom:0.6rem;
+  }
+  .section-head{ max-width:640px; margin-bottom:clamp(2rem,4vw,3rem); }
+  .section-head h2{ font-size:clamp(2rem,5vw,3.2rem); }
+  .section-head p{ margin-top:1rem; color:var(--ink-dim); font-size:1.05rem; max-width:52ch; }
+
+  /* ---------- WORK ---------- */
+  .work-grid{ display:grid; grid-template-columns:1fr; gap:2.5rem; }
+  @media (min-width:860px){ .work-grid{ grid-template-columns:1.3fr 0.7fr; align-items:start; } }
+
+  .card{
+    background:var(--card);
+    border:var(--border);
+    border-radius:20px;
+    box-shadow:8px 8px 0 var(--ink);
+    padding:clamp(1.5rem,3vw,2.2rem);
+  }
+  .proj-card{ transform:rotate(-1deg); }
+  .proj-thumb{
+    border:var(--border);
+    border-radius:12px;
+    aspect-ratio:16/10;
+    overflow:hidden;
+    position:relative;
+    margin-bottom:1.4rem;
+  }
+  .proj-thumb svg{ width:100%; height:100%; display:block; }
+  .tag-row{ display:flex; flex-wrap:wrap; gap:0.5rem; margin:1rem 0 1.2rem; }
+  .tag{
+    font-size:0.76rem; font-weight:700;
+    padding:0.35rem 0.7rem;
+    border:2px solid var(--ink);
+    border-radius:100px;
+    background:var(--paper-light);
+  }
+  .proj-card h3{ font-size:clamp(1.6rem,3vw,2.1rem); }
+  .proj-card p.desc{ color:var(--ink-dim); margin-top:0.8rem; max-width:56ch; }
+
+  .empty-card{
+    transform:rotate(1.5deg);
+    border-style:dashed;
+    box-shadow:none;
+    display:flex; flex-direction:column; justify-content:center;
+    text-align:center;
+    min-height:100%;
+    background:repeating-linear-gradient(135deg, var(--card), var(--card) 10px, var(--paper-light) 10px, var(--paper-light) 20px);
+  }
+  .empty-card h3{ font-size:1.5rem; }
+  .empty-card p{ color:var(--ink-dim); margin-top:0.6rem; font-size:0.95rem; }
+  .empty-card .scrawl{ font-size:1.3rem; color:var(--magenta); margin-top:1rem; display:block; }
+
+  /* ---------- APPROACH ---------- */
+  .approach-list{ list-style:none; margin:0; padding:0; max-width:820px; }
+  .approach-item{
+    display:flex; align-items:baseline; gap:1.2rem;
+    padding:1.4rem 0;
+    border-bottom:3px dashed var(--ink);
+  }
+  .approach-item:first-child{ border-top:3px dashed var(--ink); }
+  .approach-num{ font-family:'Anton', sans-serif; font-size:1.4rem; color:var(--magenta); flex-shrink:0; width:2.2rem; }
+  .approach-item h3{ font-size:1.25rem; text-transform:none; font-family:'Space Grotesk',sans-serif; font-weight:700; }
+  .approach-item p{ color:var(--ink-dim); margin-top:0.35rem; font-size:0.98rem; }
+
+  /* ---------- ABOUT ---------- */
+  .about-wrap{ display:grid; grid-template-columns:1fr; gap:2.5rem; align-items:center; }
+  @media (min-width:860px){ .about-wrap{ grid-template-columns:1fr 1fr; } }
+  .quote-card{
+    background:var(--ink);
+    color:var(--paper-light);
+    border-radius:20px;
+    padding:2.2rem;
+    transform:rotate(1deg);
+  }
+  .quote-card p{ font-family:'Caveat', cursive; font-weight:700; font-size:1.7rem; line-height:1.35; }
+  .quote-card .sig{ margin-top:1rem; font-family:'Space Grotesk',sans-serif; font-size:0.85rem; color:var(--paper); font-weight:600; }
+
+  /* ---------- CONTACT ---------- */
+  .contact-card{
+    position:relative;
+    z-index:1;
+    text-align:center;
+    background:var(--magenta);
+    color:#fff;
+    border:var(--border);
+    border-radius:24px;
+    box-shadow:10px 10px 0 var(--ink);
+    padding:clamp(2.5rem,6vw,4rem);
+  }
+  .sun-glow{
+    position:absolute;
+    left:50%; top:50%;
+    width:1000px; height:1000px;
+    transform:translate(-50%,-50%);
+    background:repeating-conic-gradient(var(--ink) 0deg 3deg, transparent 3deg 18deg);
+    opacity:0.05;
+    border-radius:50%;
+    pointer-events:none;
+    z-index:0;
+  }
+  .contact-card h2{ font-size:clamp(2.2rem,6vw,3.6rem); color:#fff; }
+  .contact-card p{ margin-top:1rem; font-size:1.05rem; max-width:44ch; margin-left:auto; margin-right:auto; opacity:0.95; }
+  .contact-card .btn{ margin-top:1.8rem; }
+  .contact-card .btn.solid{ background:var(--ink); }
+
+  /* ---------- FOOTER ---------- */
+  footer{ padding:0 0 2.5rem; }
+  .tear-strip{
+    background:var(--ink);
+    color:var(--paper-light);
+    display:flex;
+    overflow:hidden;
+    white-space:nowrap;
+  }
+  .tear-tab{
+    flex-shrink:0;
+    padding:0.7rem 1.4rem;
+    border-right:2px dashed var(--paper-light);
+    font-family:'Space Grotesk',sans-serif;
+    font-size:0.82rem;
+    font-weight:600;
+    display:inline-flex; align-items:center; gap:0.4rem;
+  }
+  footer .wrap{
+    margin-top:1.6rem;
+    display:flex; flex-direction:column; gap:0.4rem;
+  }
+  @media (min-width:700px){ footer .wrap{ flex-direction:row; justify-content:space-between; } }
+  footer .credit{ font-size:0.82rem; color:var(--ink-dim); font-weight:600; }
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="wrap">
+    <a href="#top" class="logo">BIG UPS <span>DESIGNS</span></a>
+    <ul class="navlinks">
+      <li><a href="#work">Work</a></li>
+      <li><a href="#approach">Approach</a></li>
+      <li><a href="#about">About</a></li>
+      <li><a href="#contact" class="btn solid" style="padding:0.6rem 1.2rem; box-shadow:3px 3px 0 var(--ink);">Say hi →</a></li>
+    </ul>
+  </div>
+</nav>
+
+<header class="hero" id="top">
+  <div class="wrap">
+    <div class="stamp-wrap" aria-hidden="true">
+      <svg viewBox="0 0 300 300">
+        <defs>
+          <path id="topArc" d="M 70,150 A 80,80 0 0 1 230,150" />
+          <path id="botArc" d="M 80,170 A 70,70 0 0 0 220,170" />
+        </defs>
+
+        <g class="sun-rays" style="transform-origin:150px 150px;">
+          <polygon points="245.7,143.0 320.0,150.0 245.7,157.0" fill="var(--ink)"/>
+          <polygon points="243.2,172.9 283.1,193.3 238.9,186.3" fill="#E2971D"/>
+          <polygon points="231.6,200.6 287.5,249.9 223.3,212.0" fill="var(--ink)"/>
+          <polygon points="212.0,223.3 232.3,263.3 200.6,231.6" fill="#E2971D"/>
+          <polygon points="186.3,238.9 202.5,311.7 172.9,243.2" fill="var(--ink)"/>
+          <polygon points="157.0,245.7 150.0,290.0 143.0,245.7" fill="#E2971D"/>
+          <polygon points="127.1,243.2 97.5,311.7 113.7,238.9" fill="var(--ink)"/>
+          <polygon points="99.4,231.6 67.7,263.3 88.0,223.3" fill="#E2971D"/>
+          <polygon points="76.7,212.0 12.5,249.9 68.4,200.6" fill="var(--ink)"/>
+          <polygon points="61.1,186.3 16.9,193.3 56.8,172.9" fill="#E2971D"/>
+          <polygon points="54.3,157.0 -20.0,150.0 54.3,143.0" fill="var(--ink)"/>
+          <polygon points="56.8,127.1 16.9,106.7 61.1,113.7" fill="#E2971D"/>
+          <polygon points="68.4,99.4 12.5,50.1 76.7,88.0" fill="var(--ink)"/>
+          <polygon points="88.0,76.7 67.7,36.7 99.4,68.4" fill="#E2971D"/>
+          <polygon points="113.7,61.1 97.5,-11.7 127.1,56.8" fill="var(--ink)"/>
+          <polygon points="143.0,54.3 150.0,10.0 157.0,54.3" fill="#E2971D"/>
+          <polygon points="172.9,56.8 202.5,-11.7 186.3,61.1" fill="var(--ink)"/>
+          <polygon points="200.6,68.4 232.3,36.7 212.0,76.7" fill="#E2971D"/>
+          <polygon points="223.3,88.0 287.5,50.1 231.6,99.4" fill="var(--ink)"/>
+          <polygon points="238.9,113.7 283.1,106.7 243.2,127.1" fill="#E2971D"/>
+        </g>
+
+        <circle cx="150" cy="150" r="96" fill="var(--paper)"/>
+        <circle cx="150" cy="150" r="92" fill="none" stroke="#1A1512" stroke-width="4" stroke-dasharray="4 6"/>
+        <circle cx="150" cy="150" r="78" fill="none" stroke="#1A1512" stroke-width="3"/>
+        <text font-family="Anton, sans-serif" font-size="15" letter-spacing="2" fill="#1A1512">
+          <textPath href="#topArc" startOffset="50%" text-anchor="middle">BIG UPS DESIGNS</textPath>
+        </text>
+        <text font-family="Anton, sans-serif" font-size="13" letter-spacing="3" fill="#E8407A">
+          <textPath href="#botArc" startOffset="50%" text-anchor="middle">★ APPROVED ★</textPath>
+        </text>
+        <g transform="translate(85.5,85.5) scale(5.3)" fill="#1A1512">
+          <path d="M7.493 18.5c-.425 0-.82-.236-.975-.632A7.48 7.48 0 0 1 6 15.125c0-1.75.599-3.358 1.602-4.634.151-.192.373-.309.6-.397.473-.183.89-.514 1.212-.924a9.042 9.042 0 0 1 2.861-2.4c.723-.384 1.35-.956 1.653-1.715a4.498 4.498 0 0 0 .322-1.672V2.75A.75.75 0 0 1 15 2a2.25 2.25 0 0 1 2.25 2.25c0 1.152-.26 2.243-.723 3.218-.266.558.107 1.282.725 1.282h3.126c1.026 0 1.945.694 2.054 1.715.045.422.068.85.068 1.285a11.95 11.95 0 0 1-2.649 7.521c-.388.482-.987.729-1.605.729H14.23c-.483 0-.964-.078-1.423-.23l-3.114-1.04a4.501 4.501 0 0 0-1.423-.23h-.777ZM2.331 10.727a11.969 11.969 0 0 0-.831 4.398 12 12 0 0 0 .52 3.507C2.28 19.482 3.105 20 3.994 20H4.9c.445 0 .72-.498.523-.898a8.963 8.963 0 0 1-.924-3.977c0-1.708.476-3.305 1.302-4.666.245-.403-.028-.959-.5-.959H4.25c-.832 0-1.612.453-1.918 1.227Z"/>
+        </g>
+      </svg>
+    </div>
+
+    <div class="eyebrow">Independent web design &amp; development</div>
+    <h1>Websites worth<br>the <span class="line2">big ups</span></h1>
+    <p class="sub">A one-person studio in Littleton, Colorado, building custom sites with real craft — no templates, no page-builder defaults, no shortcuts.</p>
+    <div class="ctas">
+      <a href="#work" class="btn solid">See the work</a>
+      <a href="#contact" class="btn">Start a project</a>
+    </div>
+  </div>
+</header>
+
+<div class="marquee" aria-hidden="true">
+  <div class="marquee-track">
+    <span>CUSTOM CODE</span><span class="dot">•</span>
+    <span>NO TEMPLATES</span><span class="dot">•</span>
+    <span>BUILT BY HAND</span><span class="dot">•</span>
+    <span>REAL RESEARCH</span><span class="dot">•</span>
+    <span>SHIPPED WITH CARE</span><span class="dot">•</span>
+    <span>CUSTOM CODE</span><span class="dot">•</span>
+    <span>NO TEMPLATES</span><span class="dot">•</span>
+    <span>BUILT BY HAND</span><span class="dot">•</span>
+    <span>REAL RESEARCH</span><span class="dot">•</span>
+    <span>SHIPPED WITH CARE</span><span class="dot">•</span>
+  </div>
+</div>
+
+<!-- ============ WORK ============ -->
+<section id="work">
+  <div class="wrap">
+    <div class="section-head">
+      <div class="eyebrow">Case study</div>
+      <h2>The Work</h2>
+      <p>Every project starts from the subject, not a starter kit. Here's the latest.</p>
+    </div>
+
+    <div class="work-grid">
+      <div class="card proj-card">
+        <div class="proj-thumb">
+          <svg viewBox="0 0 400 250" preserveAspectRatio="xMidYMax slice">
+            <rect width="400" height="250" fill="#1c1512"/>
+            <path d="M0,190 L60,175 L120,182 L180,170 L240,183 L300,172 L360,184 L400,175 L400,250 L0,250 Z" fill="#332720"/>
+            <path d="M70,250 L88,160 L100,180 L112,155 L128,250 Z" fill="#6f3423"/>
+            <path d="M270,250 L290,150 L305,175 L322,145 L340,250 Z" fill="#6f3423"/>
+            <text x="30" y="70" font-family="Georgia, serif" font-style="italic" font-weight="700" font-size="34" fill="#f0e6d6">Roxborough</text>
+            <text x="30" y="98" font-family="Georgia, serif" font-style="italic" font-weight="700" font-size="34" fill="#e07a52">Colorado</text>
+            <text x="30" y="126" font-family="monospace" font-size="11" fill="#c99a3e" letter-spacing="1">DOUGLAS COUNTY, COLORADO</text>
+          </svg>
+        </div>
+        <h3>roxborough.org</h3>
+        <div class="tag-row">
+          <span class="tag">Community site</span>
+          <span class="tag">Custom illustration</span>
+          <span class="tag">Interactive map</span>
+          <span class="tag">SEO built-in</span>
+        </div>
+        <p class="desc">A field guide to Roxborough, Colorado — history, neighborhoods, local nature, and how the metro district works, all wrapped in a design language pulled straight from the area's red-rock geology. Includes a live map, an FAQ built for search, and a full local SEO pass from the ground up.</p>
+        <div style="margin-top:1.4rem;">
+          <a href="https://roxborough.org" target="_blank" rel="noopener" class="btn solid">Visit roxborough.org ↗</a>
+        </div>
+      </div>
+
+      <div class="card empty-card">
+        <h3>Your project here</h3>
+        <p>Taking on a few new builds this season — community sites, small business, portfolios.</p>
+        <a href="#contact" class="scrawl">let's talk →</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ APPROACH ============ -->
+<section id="approach">
+  <div class="wrap">
+    <div class="section-head">
+      <div class="eyebrow">How it works</div>
+      <h2>What I Build</h2>
+    </div>
+
+    <ul class="approach-list">
+      <li class="approach-item">
+        <span class="approach-num">01</span>
+        <div>
+          <h3>Custom-designed sites, not templates</h3>
+          <p>Every project starts from the actual subject matter — its history, its colors, its vernacular — not a Squarespace theme with your logo dropped in.</p>
+        </div>
+      </li>
+      <li class="approach-item">
+        <span class="approach-num">02</span>
+        <div>
+          <h3>Community &amp; small business sites</h3>
+          <p>Neighborhood guides, local organizations, small business storefronts — sites for people and places, built to actually get used.</p>
+        </div>
+      </li>
+      <li class="approach-item">
+        <span class="approach-num">03</span>
+        <div>
+          <h3>SEO baked in from day one</h3>
+          <p>Structured data, sitemaps, real meta tags, and content written for how people actually search — not bolted on after launch.</p>
+        </div>
+      </li>
+      <li class="approach-item">
+        <span class="approach-num">04</span>
+        <div>
+          <h3>Ongoing care</h3>
+          <p>Sites get updates, tweaks, and small fixes long after launch day — not abandoned the moment they ship.</p>
+        </div>
+      </li>
+    </ul>
+  </div>
+</section>
+
+<!-- ============ ABOUT ============ -->
+<section id="about">
+  <div class="wrap about-wrap">
+    <div>
+      <div class="eyebrow">Who's behind this</div>
+      <h2 style="font-size:clamp(2rem,4.5vw,2.8rem);">Hi, I'm Ryan.</h2>
+      <p style="margin-top:1.2rem; color:var(--ink-dim); font-size:1.05rem; max-width:48ch;">By day, I'm a software engineer building applications for a Denver-area school district. Big Ups Designs is where the side projects live — sites built the way I'd want to build them if nobody was rushing me: researched, custom, and a little weird in the best way.</p>
+      <p style="margin-top:1rem; color:var(--ink-dim); font-size:1.05rem; max-width:48ch;">Based in Littleton, Colorado. Currently taking on a few new projects.</p>
+    </div>
+    <div class="quote-card">
+      <p>"Every project gets the same treatment — real research, a real point of view, zero template defaults."</p>
+      <div class="sig">— the whole philosophy, honestly</div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ CONTACT ============ -->
+<section id="contact" style="overflow:hidden;">
+  <div class="wrap" style="position:relative;">
+    <div class="sun-glow" aria-hidden="true"></div>
+    <div class="contact-card">
+      <div class="eyebrow" style="color:#fff;">Let's build something</div>
+      <h2>Get in touch</h2>
+      <p>Have a project that deserves better than a template? Tell me about it.</p>
+      <a href="mailto:hello@bigupsdesigns.com" class="btn solid">hello@bigupsdesigns.com</a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="tear-strip" aria-hidden="true">
+    <div class="marquee-track" style="animation-duration:16s;">
+      <span class="tear-tab">✂ hello@bigupsdesigns.com</span>
+      <span class="tear-tab">✂ hello@bigupsdesigns.com</span>
+      <span class="tear-tab">✂ hello@bigupsdesigns.com</span>
+      <span class="tear-tab">✂ hello@bigupsdesigns.com</span>
+      <span class="tear-tab">✂ hello@bigupsdesigns.com</span>
+      <span class="tear-tab">✂ hello@bigupsdesigns.com</span>
+      <span class="tear-tab">✂ hello@bigupsdesigns.com</span>
+      <span class="tear-tab">✂ hello@bigupsdesigns.com</span>
+    </div>
+  </div>
+  <div class="wrap">
+    <div class="credit">Built by hand in Littleton, Colorado</div>
+    <div class="credit">© 2026 Big Ups Designs</div>
+  </div>
+</footer>
+
+</body>
+</html>
