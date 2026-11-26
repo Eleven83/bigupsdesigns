@@ -1,0 +1,468 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>roxborough.org case study — Big Ups Designs</title>
+<meta name="description" content="How Big Ups Designs built roxborough.org: a custom community field guide for Roxborough, Colorado with an interactive map, a 70-million-year timeline, an FAQ built for search, and structured data.">
+<link rel="canonical" href="https://bigupsdesigns.com/work/roxborough/">
+
+<!-- Open Graph -->
+<meta property="og:type" content="website">
+<meta property="og:title" content="roxborough.org case study — Big Ups Designs">
+<meta property="og:description" content="How Big Ups Designs built roxborough.org: a custom community field guide for Roxborough, Colorado with an interactive map, a 70-million-year timeline, an FAQ built for search, and structured data.">
+<meta property="og:url" content="https://bigupsdesigns.com/work/roxborough/">
+<meta property="og:site_name" content="Big Ups Designs">
+<meta property="og:image" content="https://bigupsdesigns.com/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="en_US">
+
+<!-- Twitter Card -->
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="roxborough.org case study — Big Ups Designs">
+<meta name="twitter:description" content="How Big Ups Designs built roxborough.org: a custom community field guide for Roxborough, Colorado with an interactive map, a 70-million-year timeline, an FAQ built for search, and structured data.">
+<meta name="twitter:image" content="https://bigupsdesigns.com/og-image.png">
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebPage",
+  "name": "roxborough.org case study",
+  "url": "https://bigupsdesigns.com/work/roxborough/",
+  "isPartOf": { "@type": "WebSite", "name": "Big Ups Designs", "url": "https://bigupsdesigns.com/" },
+  "about": { "@type": "WebSite", "name": "Roxborough, Colorado: A Field Guide", "url": "https://roxborough.org/" }
+}
+</script>
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="icon" href="/favicon-16.png" sizes="16x16" type="image/png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="icon" href="/icon-192.png" sizes="192x192" type="image/png">
+<meta name="theme-color" content="#F4B942">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Space+Grotesk:wght@400;500;600;700&family=Caveat:wght@600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --paper:#F4B942;
+    --paper-light:#FFF8E6;
+    --card:#FFFDF7;
+    --ink:#1A1512;
+    --magenta:#E8407A;
+    --cobalt:#2E5EE8;
+    --lime:#C8E84A;
+    --ink-dim:rgba(26,21,18,0.65);
+    --ink-faint:rgba(26,21,18,0.4);
+    --border:3px solid var(--ink);
+  }
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  @media (prefers-reduced-motion: reduce){
+    html{scroll-behavior:auto;}
+    *{animation-duration:0.001ms !important; transition-duration:0.001ms !important;}
+  }
+  body{
+    margin:0;
+    background:var(--paper);
+    color:var(--ink);
+    font-family:'Space Grotesk', system-ui, sans-serif;
+    line-height:1.55;
+    -webkit-font-smoothing:antialiased;
+    overflow-x:hidden;
+  }
+  h1,h2,h3,.display{
+    font-family:'Anton', sans-serif;
+    font-weight:400;
+    text-transform:uppercase;
+    letter-spacing:0.01em;
+    margin:0;
+    line-height:0.95;
+  }
+  .scrawl{ font-family:'Caveat', cursive; font-weight:700; }
+  a{ color:inherit; }
+  .wrap{ max-width:1180px; margin:0 auto; padding:0 clamp(1.25rem, 4vw, 3rem); }
+  ::selection{ background:var(--ink); color:var(--paper); }
+  :focus-visible{ outline:3px solid var(--cobalt); outline-offset:3px; }
+
+  /* buttons */
+  .btn{
+    display:inline-flex; align-items:center; gap:0.5rem;
+    font-family:'Space Grotesk', sans-serif; font-weight:700;
+    font-size:0.95rem; text-decoration:none;
+    padding:0.85rem 1.5rem;
+    border:var(--border);
+    border-radius:100px;
+    color:var(--ink);
+    background:var(--card);
+    box-shadow:4px 4px 0 var(--ink);
+    transition:transform 0.15s ease, box-shadow 0.15s ease;
+    cursor:pointer;
+  }
+  .btn:hover{ transform:translate(-2px,-2px); box-shadow:6px 6px 0 var(--ink); }
+  .btn:active{ transform:translate(1px,1px); box-shadow:2px 2px 0 var(--ink); }
+  .btn.solid{ background:var(--ink); color:var(--paper-light); }
+  .btn.solid:hover{ background:#000; }
+  .btn.magenta{ background:var(--magenta); color:#fff; }
+
+  /* ---------- NAV ---------- */
+  nav{
+    position:sticky; top:0; z-index:100;
+    background:var(--paper);
+    border-bottom:var(--border);
+  }
+  nav .wrap{
+    display:flex; align-items:center; justify-content:space-between;
+    padding:1rem clamp(1.25rem, 4vw, 3rem);
+  }
+  .logo{
+    font-family:'Anton', sans-serif;
+    font-size:1.3rem;
+    text-decoration:none;
+    color:var(--ink);
+    letter-spacing:0.01em;
+  }
+  .logo span{ color:var(--magenta); }
+  .navlinks{ display:none; gap:2rem; list-style:none; margin:0; padding:0; }
+  .navlinks a{ text-decoration:none; font-weight:600; font-size:0.95rem; }
+  .navlinks a:hover{ color:var(--magenta); }
+  @media (min-width:760px){ .navlinks{ display:flex; align-items:center; } }
+
+  /* ---------- HERO ---------- */
+  .hero{
+    position:relative;
+    padding:clamp(3rem,8vw,6rem) 0 clamp(2rem,5vw,3.5rem);
+    overflow:visible;
+  }
+  .hero .wrap{ position:relative; }
+  .hero h1{
+    font-size:clamp(3rem, 10vw, 6.4rem);
+  }
+  .hero h1 .line2{ color:var(--card); -webkit-text-stroke:3px var(--ink); paint-order:stroke fill; }
+  .hero .sub{
+    margin-top:1.4rem;
+    max-width:38ch;
+    font-size:clamp(1.05rem,2vw,1.25rem);
+    color:var(--ink-dim);
+    font-weight:500;
+  }
+  .hero .ctas{ display:flex; flex-wrap:wrap; gap:1rem; margin-top:2rem; }
+
+  .stamp-wrap{
+    position:absolute;
+    top:-4.5rem; right:-2rem;
+    width:clamp(200px,24vw,320px);
+    transform:rotate(4deg);
+    animation:stampIn 0.7s cubic-bezier(.2,1.5,.4,1) 0.2s both;
+  }
+  @keyframes stampIn{
+    0%{ transform:rotate(4deg) scale(0); opacity:0; }
+    70%{ transform:rotate(6deg) scale(1.08); opacity:1; }
+    100%{ transform:rotate(4deg) scale(1); }
+  }
+  .sun-rays{ animation:sunSpin 50s linear infinite; }
+  @keyframes sunSpin{ to{ transform:rotate(360deg); } }
+  @media (max-width:600px){ .stamp-wrap{ position:static; margin:1.5rem 0 0 auto; width:150px; } }
+
+  /* marquee */
+  .marquee{
+    background:var(--ink);
+    color:var(--paper-light);
+    border-top:var(--border);
+    border-bottom:var(--border);
+    transform:rotate(-1.2deg) scale(1.03);
+    overflow:hidden;
+    white-space:nowrap;
+    margin:2.5rem 0;
+  }
+  .marquee-track{
+    display:inline-flex;
+    animation:scroll 22s linear infinite;
+  }
+  .marquee-track span{
+    font-family:'Anton', sans-serif;
+    font-size:1.1rem;
+    padding:0.9rem 1.5rem;
+    display:inline-block;
+    letter-spacing:0.02em;
+  }
+  .marquee-track span.dot{ color:var(--magenta); }
+  @keyframes scroll{ from{ transform:translateX(0); } to{ transform:translateX(-50%); } }
+
+  /* ---------- SECTIONS ---------- */
+  section{ padding:clamp(3.5rem,7vw,5.5rem) 0; position:relative; }
+  .eyebrow{
+    font-family:'Space Grotesk', sans-serif;
+    font-weight:700;
+    font-size:0.78rem;
+    letter-spacing:0.12em;
+    text-transform:uppercase;
+    color:var(--magenta);
+    margin-bottom:0.6rem;
+  }
+  .section-head{ max-width:640px; margin-bottom:clamp(2rem,4vw,3rem); }
+  .section-head h2{ font-size:clamp(2rem,5vw,3.2rem); }
+  .section-head p{ margin-top:1rem; color:var(--ink-dim); font-size:1.05rem; max-width:52ch; }
+
+  /* ---------- WORK ---------- */
+  .work-grid{ display:grid; grid-template-columns:1fr; gap:2.5rem; }
+  @media (min-width:860px){ .work-grid{ grid-template-columns:1.3fr 0.7fr; align-items:start; } }
+
+  .card{
+    background:var(--card);
+    border:var(--border);
+    border-radius:20px;
+    box-shadow:8px 8px 0 var(--ink);
+    padding:clamp(1.5rem,3vw,2.2rem);
+  }
+  .proj-card{ transform:rotate(-1deg); }
+  .proj-thumb{
+    border:var(--border);
+    border-radius:12px;
+    aspect-ratio:16/10;
+    overflow:hidden;
+    position:relative;
+    margin-bottom:1.4rem;
+  }
+  .proj-thumb svg{ width:100%; height:100%; display:block; }
+  .tag-row{ display:flex; flex-wrap:wrap; gap:0.5rem; margin:1rem 0 1.2rem; }
+  .tag{
+    font-size:0.76rem; font-weight:700;
+    padding:0.35rem 0.7rem;
+    border:2px solid var(--ink);
+    border-radius:100px;
+    background:var(--paper-light);
+  }
+  .proj-card h3{ font-size:clamp(1.6rem,3vw,2.1rem); }
+  .proj-card p.desc{ color:var(--ink-dim); margin-top:0.8rem; max-width:56ch; }
+
+  .empty-card{
+    transform:rotate(1.5deg);
+    border-style:dashed;
+    box-shadow:none;
+    display:flex; flex-direction:column; justify-content:center;
+    text-align:center;
+    min-height:100%;
+    background:repeating-linear-gradient(135deg, var(--card), var(--card) 10px, var(--paper-light) 10px, var(--paper-light) 20px);
+  }
+  .empty-card h3{ font-size:1.5rem; }
+  .empty-card p{ color:var(--ink-dim); margin-top:0.6rem; font-size:0.95rem; }
+  .empty-card .scrawl{ font-size:1.3rem; color:var(--magenta); margin-top:1rem; display:block; }
+
+  /* ---------- APPROACH ---------- */
+  .approach-list{ list-style:none; margin:0; padding:0; max-width:820px; }
+  .approach-item{
+    display:flex; align-items:baseline; gap:1.2rem;
+    padding:1.4rem 0;
+    border-bottom:3px dashed var(--ink);
+  }
+  .approach-item:first-child{ border-top:3px dashed var(--ink); }
+  .approach-num{ font-family:'Anton', sans-serif; font-size:1.4rem; color:var(--magenta); flex-shrink:0; width:2.2rem; }
+  .approach-item h3{ font-size:1.25rem; text-transform:none; font-family:'Space Grotesk',sans-serif; font-weight:700; }
+  .approach-item p{ color:var(--ink-dim); margin-top:0.35rem; font-size:0.98rem; }
+
+  /* ---------- ABOUT ---------- */
+  .about-wrap{ display:grid; grid-template-columns:1fr; gap:2.5rem; align-items:center; }
+  @media (min-width:860px){ .about-wrap{ grid-template-columns:1fr 1fr; } }
+  .quote-card{
+    background:var(--ink);
+    color:var(--paper-light);
+    border-radius:20px;
+    padding:2.2rem;
+    transform:rotate(1deg);
+  }
+  .quote-card p{ font-family:'Caveat', cursive; font-weight:700; font-size:1.7rem; line-height:1.35; }
+  .quote-card .sig{ margin-top:1rem; font-family:'Space Grotesk',sans-serif; font-size:0.85rem; color:var(--paper); font-weight:600; }
+
+  /* ---------- CONTACT ---------- */
+  .contact-card{
+    position:relative;
+    z-index:1;
+    text-align:center;
+    background:var(--magenta);
+    color:#fff;
+    border:var(--border);
+    border-radius:24px;
+    box-shadow:10px 10px 0 var(--ink);
+    padding:clamp(2.5rem,6vw,4rem);
+  }
+  .sun-glow{
+    position:absolute;
+    left:50%; top:50%;
+    width:1000px; height:1000px;
+    transform:translate(-50%,-50%);
+    background:repeating-conic-gradient(var(--ink) 0deg 3deg, transparent 3deg 18deg);
+    opacity:0.05;
+    border-radius:50%;
+    pointer-events:none;
+    z-index:0;
+  }
+  .contact-card h2{ font-size:clamp(2.2rem,6vw,3.6rem); color:#fff; }
+  .contact-card p{ margin-top:1rem; font-size:1.05rem; max-width:44ch; margin-left:auto; margin-right:auto; opacity:0.95; }
+  .contact-card .btn{ margin-top:1.8rem; }
+  .contact-card .btn.solid{ background:var(--ink); }
+
+  /* ---------- FOOTER ---------- */
+  footer{ padding:0 0 2.5rem; }
+  .tear-strip{
+    background:var(--ink);
+    color:var(--paper-light);
+    display:flex;
+    overflow:hidden;
+    white-space:nowrap;
+  }
+  .tear-tab{
+    flex-shrink:0;
+    padding:0.7rem 1.4rem;
+    border-right:2px dashed var(--paper-light);
+    font-family:'Space Grotesk',sans-serif;
+    font-size:0.82rem;
+    font-weight:600;
+    display:inline-flex; align-items:center; gap:0.4rem;
+  }
+  footer .wrap{
+    margin-top:1.6rem;
+    display:flex; flex-direction:column; gap:0.4rem;
+  }
+  @media (min-width:700px){ footer .wrap{ flex-direction:row; justify-content:space-between; } }
+  footer .credit{ font-size:0.82rem; color:var(--ink-dim); font-weight:600; }
+  footer .credit a{ color:inherit; text-underline-offset:3px; }
+
+  /* ---------- CASE STUDY ---------- */
+  .cs-hero{ padding:clamp(3rem,7vw,5.5rem) 0 clamp(2rem,4vw,3rem); }
+  .cs-hero h1{ font-size:clamp(2.6rem,8vw,5.2rem); line-height:1; }
+  .cs-hero .sub{ margin-top:1.2rem; font-size:1.15rem; color:var(--ink-dim); max-width:56ch; }
+  .cs-hero .tag-row{ margin:1.4rem 0; }
+  .cs-hero .ctas{ display:flex; flex-wrap:wrap; gap:1rem; margin-top:1.6rem; }
+  .cs-prose{ max-width:62ch; font-size:1.08rem; }
+  .cs-prose p + p{ margin-top:1rem; }
+  .cs-grid{ display:grid; gap:2rem; grid-template-columns:1fr; }
+  @media (min-width:760px){ .cs-grid{ grid-template-columns:1fr 1fr; } }
+  .cs-grid .card h3{ font-size:1.35rem; text-transform:none; font-family:'Space Grotesk',sans-serif; font-weight:700; }
+  .cs-grid .card p{ margin-top:0.6rem; color:var(--ink-dim); }
+  .cs-facts{ list-style:none; margin:0; padding:0; max-width:820px; }
+  .cs-facts li{ display:flex; gap:1.2rem; padding:1rem 0; border-bottom:3px dashed var(--ink); }
+  .cs-facts li:first-child{ border-top:3px dashed var(--ink); }
+  .cs-facts strong{ flex:0 0 9rem; }
+  .cs-facts span{ color:var(--ink-dim); }
+  @media (max-width:560px){ .cs-facts li{ flex-direction:column; gap:0.2rem; } .cs-facts strong{ flex-basis:auto; } }
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="wrap">
+    <a href="/" class="logo">BIG UPS <span>DESIGNS</span></a>
+    <ul class="navlinks">
+      <li><a href="/#work">Work</a></li>
+      <li><a href="/#approach">Approach</a></li>
+      <li><a href="/#contact" class="btn solid" style="padding:0.6rem 1.2rem; box-shadow:3px 3px 0 var(--ink);">Say hi →</a></li>
+    </ul>
+  </div>
+</nav>
+
+<header class="cs-hero">
+  <div class="wrap">
+    <div class="eyebrow">Case study</div>
+    <h1>roxborough.org</h1>
+    <p class="sub">A community field guide to Roxborough, Colorado: the history, neighborhoods, nature and local government of the Roxborough Village area in Douglas County, in one fast, readable site.</p>
+    <div class="tag-row">
+      <span class="tag">Community site</span>
+      <span class="tag">Custom illustration</span>
+      <span class="tag">Interactive map</span>
+      <span class="tag">Local SEO</span>
+      <span class="tag">Structured data</span>
+    </div>
+    <div class="ctas">
+      <a href="https://roxborough.org" target="_blank" rel="noopener" class="btn solid">Visit roxborough.org ↗</a>
+      <a href="#contact" class="btn">Start a project</a>
+    </div>
+  </div>
+</header>
+
+<section>
+  <div class="wrap">
+    <div class="section-head">
+      <div class="eyebrow">The problem</div>
+      <h2>One place for a place</h2>
+    </div>
+    <div class="cs-prose">
+      <p>Facts about Roxborough are spread across the metro district, the Roxborough Area Historical Society, Colorado Parks &amp; Wildlife and public records. Someone who just moved in, or is thinking about it, has to piece it together from several sources.</p>
+      <p>The goal was a single site that answers the questions people actually ask, looks like it belongs to the place, and can be found by the people searching for it.</p>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <div class="section-head">
+      <div class="eyebrow">What I built</div>
+      <h2>Six decisions that shaped it</h2>
+    </div>
+    <div class="cs-grid">
+      <div class="card">
+        <h3>A design language from the rock</h3>
+        <p>Roxborough's identity comes from its red sandstone, so the palette, typography and custom illustration come from the area's geology instead of a template.</p>
+      </div>
+      <div class="card">
+        <h3>A timeline from deep time to today</h3>
+        <p>The history section runs from the rocks rising about 70 million years ago through the Ute, Arapaho and Cheyenne homeland, the Silica brickworks, the state park in 1975 and the metro district in 1985.</p>
+      </div>
+      <div class="card">
+        <h3>A live, interactive map</h3>
+        <p>Parks, neighborhoods, golf courses, the library and the fire station are pinned on an interactive map, each with a short note, so visitors can see where things are instead of reading about it.</p>
+      </div>
+      <div class="card">
+        <h3>An FAQ built for search</h3>
+        <p>Seven real questions with plain answers, marked up as FAQ structured data so search engines can understand each one.</p>
+      </div>
+      <div class="card">
+        <h3>Structured data and a local SEO pass</h3>
+        <p>Place, geographic coordinates, administrative area and website markup, plus a sitemap, robots file, social preview image, canonical URLs and real meta tags.</p>
+      </div>
+      <div class="card">
+        <h3>Plain, fast code</h3>
+        <p>Hand-written HTML, CSS and JavaScript with no framework, served as static files from Cloudflare's network. Nothing to patch, nothing heavy to load.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <div class="section-head">
+      <div class="eyebrow">At a glance</div>
+      <h2>The details</h2>
+    </div>
+    <ul class="cs-facts">
+      <li><strong>Scope</strong><span>Research, content structure, design, illustration, build, SEO and hosting setup</span></li>
+      <li><strong>Sources</strong><span>Roxborough Village Metropolitan District, Roxborough Area Historical Society, Colorado Parks &amp; Wildlife, public records</span></li>
+      <li><strong>Stack</strong><span>HTML, CSS, JavaScript, Leaflet for the map</span></li>
+      <li><strong>Hosting</strong><span>Cloudflare Workers with static assets</span></li>
+      <li><strong>Search</strong><span>FAQPage, Place, AdministrativeArea and WebSite structured data; sitemap; robots.txt</span></li>
+    </ul>
+  </div>
+</section>
+
+<section id="contact" style="overflow:hidden;">
+  <div class="wrap" style="position:relative;">
+    <div class="sun-glow" aria-hidden="true"></div>
+    <div class="contact-card">
+      <div class="eyebrow" style="color:#fff;">Your turn</div>
+      <h2>Want one for your community?</h2>
+      <p>Neighborhood guides, local organizations and small businesses. Tell me what you're working on.</p>
+      <a href="mailto:hello@bigupsdesigns.com" class="btn solid">hello@bigupsdesigns.com</a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div class="credit">Built by hand in Littleton, Colorado</div>
+    <div class="credit"><a href="/">&larr; Back to Big Ups Designs</a></div>
+    <div class="credit">© 2026 Big Ups Designs</div>
+  </div>
+</footer>
+
+</body>
+</html>
