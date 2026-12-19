@@ -13,6 +13,7 @@
 
 - [Home](https://bigupsdesigns.com/): about the studio, its approach and how to get in touch
 - [roxborough.org case study](https://bigupsdesigns.com/work/roxborough/): a community field guide to Roxborough, Colorado, with an interactive map, a historical timeline and structured data
+- [Pricing](https://bigupsdesigns.com/pricing/): one-page sites from $1,500, small business sites from $3,000, custom builds from $6,000, optional care plan at $75/month; fixed written quotes, 50% to start and 50% at launch
 - [Privacy policy](https://bigupsdesigns.com/privacy/): the site doesn't sell or share personal information, and sets no cookies or trackers
 - [Accessibility statement](https://bigupsdesigns.com/accessibility/): accessibility goals, testing and how to report a problem
 
