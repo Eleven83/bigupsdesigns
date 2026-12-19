@@ -1,0 +1,22 @@
+# Big Ups Designs
+
+> Big Ups Designs is an independent web design and development studio in Littleton, Colorado, run by Ryan, a software developer. It builds custom websites from scratch for community groups, local organizations and small businesses: no templates and no page-builder defaults.
+
+## What the studio does
+
+- Custom website design and development, hand-built in HTML, CSS and JavaScript
+- Research-led design: every project starts from the subject, not a starter kit
+- Local SEO and structured data so sites can be found by the people searching for them
+- Fast, accessible sites (WCAG 2.2 AA is the target) hosted on Cloudflare
+
+## Pages
+
+- [Home](https://bigupsdesigns.com/): about the studio, its approach and how to get in touch
+- [roxborough.org case study](https://bigupsdesigns.com/work/roxborough/): a community field guide to Roxborough, Colorado, with an interactive map, a historical timeline and structured data
+- [Privacy policy](https://bigupsdesigns.com/privacy/): the site doesn't sell or share personal information, and sets no cookies or trackers
+- [Accessibility statement](https://bigupsdesigns.com/accessibility/): accessibility goals, testing and how to report a problem
+
+## Contact
+
+- Email: hello@bigupsdesigns.com
+- Based in Littleton, Colorado; currently taking on new projects
